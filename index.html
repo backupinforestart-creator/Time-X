@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14102b">
+<title>Time X</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--ink:#f4f1ff;--mut:#a9a3c9;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);
+--g:linear-gradient(135deg,#7c5cff,#c26bff 55%,#ff8fb1);--ok:#7ef0c0;--acc:#c9a8ff
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;
+background:radial-gradient(900px 500px at 10% -10%,#4b2fa8 0,transparent 60%),radial-gradient(700px 500px at 100% 10%,#8a2f7a 0,transparent 55%),#14102b;
+background-attachment:fixed;padding-bottom:110px}
+.top{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 18px 6px;max-width:640px;margin:auto}
+.top svg{width:46px;height:46px;border-radius:14px;box-shadow:0 8px 24px rgba(194,107,255,.45)}
+.top h1{margin:0;font-size:22px;font-weight:800;letter-spacing:.3px}
+.top p{margin:0;font-size:12px;color:var(--mut)}
+main{padding:10px 16px;max-width:640px;margin:auto}
+section[hidden]{display:none}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero{background:var(--g);border:0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.18)}
+.hero .big{font-size:40px;font-weight:800;line-height:1}
+.hero .sm{opacity:.9;font-size:13px}
+.bar{height:9px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar>div{height:100%;background:#fff;border-radius:99px;transition:width .5s}
+.card:not(.hero) .bar>div{background:var(--g)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.muted{color:var(--mut);font-size:12.5px}
+h3{margin:0 0 6px;font-size:15px;font-weight:700}
+.item{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.time{min-width:74px;font-size:12.5px;font-weight:600;color:var(--acc)}
+.name{flex:1;min-width:0;font-weight:600;font-size:14.5px}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;background:rgba(201,168,255,.18);color:var(--acc);margin-left:6px;font-weight:600;vertical-align:middle}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;cursor:pointer;flex:none;font-weight:800;color:#14102b;transition:.2s}
+.chk.done{background:var(--ok);border-color:var(--ok);box-shadow:0 0 14px rgba(126,240,192,.5)}
+.item.dn .name{opacity:.5;text-decoration:line-through}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:15px;margin:5px 0 12px;background:rgba(255,255,255,.08);color:var(--ink);color-scheme:dark}
+input::placeholder{color:#8a84ad}
+label{font-size:12px;color:var(--mut);font-weight:600}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.days label{display:flex;align-items:center;gap:5px;border:1px solid var(--line);padding:7px 11px;border-radius:99px;color:var(--ink);font-size:13px;cursor:pointer;background:rgba(255,255,255,.05)}
+.days input{width:auto;margin:0;accent-color:#c26bff}
+.row{display:flex;gap:10px}.row>div{flex:1}
+button{font:inherit;cursor:pointer}
+.pri{background:var(--g);color:#fff;border:0;padding:14px;border-radius:16px;font-weight:700;width:100%;font-size:15px;box-shadow:0 8px 22px rgba(194,107,255,.4)}
+.sec{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);padding:8px 13px;border-radius:12px;font-size:13px;font-weight:600}
+.del{background:none;border:0;color:#ff8fa3;font-size:12.5px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dh{text-align:center;font-size:11px;color:var(--mut);padding:4px 0;font-weight:600}
+.day{aspect-ratio:1/1.05;border:1px solid transparent;border-radius:14px;background:rgba(255,255,255,.04);padding:5px;font-size:12.5px;text-align:center;color:var(--ink);font-weight:600}
+.day.out{opacity:.28}
+.day.today{border-color:#c26bff}
+.day.sel{background:var(--g)}
+.dots{display:flex;gap:2px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.dot.ok{background:var(--ok)}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:7px;border-radius:26px;background:rgba(30,24,64,.85);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:5;width:min(92vw,420px)}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);padding:9px 2px;border-radius:20px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{background:var(--g);color:#fff}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:rgba(30,24,64,.95);border:1px solid var(--line);padding:12px 18px;border-radius:16px;font-size:14px;display:none;z-index:9;max-width:90%}
+.empty{text-align:center;padding:22px 0;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div class="top">
+<svg viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".55" stop-color="#c26bff"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="512" height="512" rx="118" fill="url(#bg)"/><rect width="512" height="256" rx="118" fill="url(#gl)"/><circle cx="256" cy="256" r="150" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="22"/><path d="M196 196L316 316M316 196L196 316" stroke="#fff" stroke-width="34" stroke-linecap="round"/><circle cx="256" cy="86" r="15" fill="#fff"/></svg>
+<div><h1>Time X</h1><p id="greet"></p></div>
+</div>
+<main>
+<section id="today"></section>
+<section id="cal" hidden></section>
+<section id="prog" hidden></section>
+<section id="tasks" hidden></section>
+</main>
+<nav class="tabs">
+<button data-tab="today" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</button>
+<button data-tab="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Calendar</button>
+<button data-tab="prog"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Progress</button>
+<button data-tab="tasks"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Routine</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const KEY='timex-v1';
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=S||{tasks:[],done:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad(m)+' '+ap};
+const lastDay=d=>new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+function occurs(t,d){return t.type==='weekly'?t.days.includes(d.getDay()):d.getDate()===Math.min(t.dom,lastDay(d))}
+function tasksOn(d){return S.tasks.filter(t=>occurs(t,d)).sort((a,b)=>a.start.localeCompare(b.start))}
+function isDone(id,ds){return !!(S.done[ds]&&S.done[ds][id])}
+function toggle(id,ds){S.done[ds]=S.done[ds]||{};if(S.done[ds][id])delete S.done[ds][id];else S.done[ds][id]=true;save();refresh()}
+function taskRow2(t,ds){
+  const dn=isDone(t.id,ds);
+  return '<div class="item '+(dn?'dn':'')+'"><div class="time">'+fmt(t.start)+(t.end?'<br><span class="muted">to '+fmt(t.end)+'</span>':'')+'</div><div class="name">'+esc(t.name)+
+  '<span class="tag">'+(t.type==='weekly'?'Weekly':'Monthly')+'</span></div><div class="chk '+(dn?'done':'')+'" onclick="toggle(\''+t.id+'\',\''+ds+'\')">'+(dn?'✓':'')+'</div></div>';
+}
+function renderToday(){
+  const d=new Date();d.setHours(0,0,0,0);const ds=iso(d);
+  const h=new Date().getHours();
+  document.getElementById('greet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+' ✦ plan it, do it, repeat';
+  const list=tasksOn(d);const n=list.filter(t=>isDone(t.id,ds)).length;
+  const pct=list.length?Math.round(n/list.length*100):0;
+  document.getElementById('today').innerHTML=
+  '<div class="card hero"><div class="sm">'+d.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'})+'</div><div class="big">'+pct+'%</div><div class="sm">'+n+' of '+list.length+' tasks done today</div><div class="bar"><div style="width:'+pct+'%"></div></div></div>'+
+  '<div class="card"><h3>Today\'s routine</h3>'+(list.length?list.map(t=>taskRow2(t,ds)).join(''):'<div class="empty">Nothing planned today ✦<br>Add tasks in the Routine tab</div>')+'</div>';
+}
+let cur=new Date();cur.setDate(1);cur.setHours(0,0,0,0);
+let calSel=new Date();calSel.setHours(0,0,0,0);
+function pickDay(ds){calSel=parse(ds);renderCal()}
+function moveM(n){cur.setMonth(cur.getMonth()+n);renderCal()}
+function renderCal(){
+  const first=new Date(cur.getFullYear(),cur.getMonth(),1);
+  const start=new Date(first);start.setDate(1-first.getDay());
+  const todayS=iso(new Date());
+  let h='<div class="card"><div class="hdr"><button class="sec" onclick="moveM(-1)">‹</button><b>'+cur.toLocaleString('en',{month:'long',year:'numeric'})+'</b><button class="sec" onclick="moveM(1)">›</button></div><div class="grid">';
+  DAYS.forEach(x=>h+='<div class="dh">'+x+'</div>');
+  for(let i=0;i<42;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);
+    const ds=iso(d);const list=tasksOn(d);
+    const cls=['day',d.getMonth()!==cur.getMonth()?'out':'',ds===todayS?'today':'',iso(calSel)===ds?'sel':''].join(' ');
+    h+='<button class="'+cls+'" onclick="pickDay(\''+ds+'\')">'+d.getDate()+'<div class="dots">'+list.slice(0,3).map(t=>'<span class="dot '+(isDone(t.id,ds)?'ok':'')+'"></span>').join('')+'</div></button>';
+  }
+  h+='</div></div>';
+  const ds=iso(calSel);const list=tasksOn(calSel);const n=list.filter(t=>isDone(t.id,ds)).length;
+  h+='<div class="card"><div class="hdr"><h3>'+calSel.toLocaleDateString('en',{weekday:'long',month:'short',day:'numeric'})+'</h3><span class="muted">'+n+'/'+list.length+'</span></div>'+
+  (list.length?list.map(t=>taskRow2(t,ds)).join(''):'<div class="empty">No tasks this day</div>')+'</div>';
+  document.getElementById('cal').innerHTML=h;
+}
+function countFor(t,from,to){let n=0,dn=0;for(let d=new Date(from);d<=to;d.setDate(d.getDate()+1)){if(occurs(t,d)){n++;if(isDone(t.id,iso(d)))dn++}}return{n,dn}}
+function renderProg(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const ws=new Date(today);ws.setDate(today.getDate()-today.getDay());
+  const ms=new Date(today.getFullYear(),today.getMonth(),1);
+  let wT=0,wD=0,mT=0,mD=0;
+  const rows=S.tasks.map(t=>{
+    const r=countFor(t,t.type==='weekly'?ws:ms,today);
+    if(t.type==='weekly'){wT+=r.n;wD+=r.dn}else{mT+=r.n;mD+=r.dn}
+    const p=r.n?Math.round(r.dn/r.n*100):0;
+    return '<div class="item"><div class="name">'+esc(t.name)+'<span class="tag">'+(t.type==='weekly'?'week':'month')+'</span><div class="bar"><div style="width:'+p+'%"></div></div></div><b>'+p+'%</b></div>';
+  }).join('');
+  const pw=wT?Math.round(wD/wT*100):0,pm=mT?Math.round(mD/mT*100):0;
+  document.getElementById('prog').innerHTML=
+  '<div class="card hero"><div class="sm">This week</div><div class="big">'+pw+'%</div><div class="sm">'+wD+' of '+wT+' done</div><div class="bar"><div style="width:'+pw+'%"></div></div></div>'+
+  '<div class="card"><div class="hdr"><h3>This month</h3><b>'+pm+'%</b></div><div class="bar"><div style="width:'+pm+'%"></div></div><div class="muted" style="margin-top:8px">'+mD+' of '+mT+' done</div></div>'+
+  '<div class="card"><h3>Each task</h3>'+(rows||'<div class="empty">No tasks yet</div>')+'</div>';
+}
+function renderTasks(){
+  document.getElementById('tasks').innerHTML=
+  '<div class="card"><h3>New routine</h3>'+
+  '<label>Task name</label><input id="fn" placeholder="e.g. Study Math">'+
+  '<label>Repeats</label><select id="ft" onchange="document.getElementById(\'wk\').hidden=this.value!==\'weekly\';document.getElementById(\'mo\').hidden=this.value!==\'monthly\'"><option value="weekly">Every week</option><option value="monthly">Every month</option></select>'+
+  '<div id="wk" class="days">'+DAYS.map((d,i)=>'<label><input type="checkbox" class="wd" value="'+i+'" '+((i>0&&i<6)?'checked':'')+'>'+d+'</label>').join('')+'</div>'+
+  '<div id="mo" hidden><label>Day of month (1-31)</label><input id="fdom" type="number" min="1" max="31" value="1"></div>'+
+  '<div class="row"><div><label>Start time</label><input id="fs" type="time" value="09:00"></div><div><label>End (optional)</label><input id="fe" type="time"></div></div>'+
+  '<button class="pri" onclick="addTask()">Add to routine</button></div>'+
+  '<div class="card"><div class="hdr"><h3>My routine ('+S.tasks.length+')</h3><button class="sec" onclick="notifyOn()">🔔 Alerts</button></div>'+
+  (S.tasks.length?S.tasks.map(t=>'<div class="item"><div class="time">'+fmt(t.start)+'</div><div class="name">'+esc(t.name)+'<div class="muted">'+(t.type==='weekly'?t.days.map(i=>DAYS[i]).join(' · '):'Day '+t.dom+' monthly')+'</div></div><button class="del" onclick="delTask(\''+t.id+'\')">Delete</button></div>').join(''):'<div class="empty">No tasks yet</div>')+'</div>';
+}
+function addTask(){
+  const name=document.getElementById('fn').value.trim();
+  const type=document.getElementById('ft').value;
+  const start=document.getElementById('fs').value;
+  const end=document.getElementById('fe').value;
+  if(!name||!start){toast('Add a name and start time');return}
+  const t={id:Math.random().toString(36).slice(2,9),name,type,start,end};
+  if(type==='weekly'){t.days=[...document.querySelectorAll('.wd:checked')].map(c=>+c.value);if(!t.days.length){toast('Pick at least one day');return}}
+  else t.dom=Math.min(31,Math.max(1,+document.getElementById('fdom').value||1));
+  S.tasks.push(t);save();syncNative();toast('Added ✦ '+name);renderTasks();refresh();
+}
+let confirmId=null;
+function delTask(id){
+  if(confirmId!==id){confirmId=id;toast('Tap Delete again to confirm');setTimeout(()=>{confirmId=null},3000);return}
+  S.tasks=S.tasks.filter(t=>t.id!==id);confirmId=null;save();syncNative();renderTasks();refresh();
+}
+let tt;
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3200)}
+const notified=new Set();
+
+async function syncNative(){
+  const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+  if(!LN)return false;
+  try{
+    let p=await LN.checkPermissions();
+    if(p.display!=='granted'){p=await LN.requestPermissions();if(p.display!=='granted')return false}
+    const pend=await LN.getPending();
+    if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+    const list=[];let id=1;
+    S.tasks.forEach(t=>{
+      const[h,m]=t.start.split(':').map(Number);
+      const base={title:'Time X \u23F0',body:t.name+' starts now'};
+      if(t.type==='weekly')t.days.forEach(d=>list.push({...base,id:id++,schedule:{on:{weekday:d+1,hour:h,minute:m},allowWhileIdle:true}}));
+      else list.push({...base,id:id++,schedule:{on:{day:t.dom,hour:h,minute:m},allowWhileIdle:true}});
+    });
+    if(list.length)await LN.schedule({notifications:list});
+    return true;
+  }catch(e){return false}
+}
+function notifyOn(){
+  if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){syncNative().then(ok=>toast(ok?'Alerts on \u2726 works even when app is closed':'Please allow notifications for Time X'));return}
+  if(!('Notification' in window)){toast('Alerts not supported here');return}
+  Notification.requestPermission().then(p=>toast(p==='granted'?'Alerts on (keep page open)':'Alerts blocked in settings'));
+}
+function tick(){
+  const now=new Date();const ds=iso(now);const hm=pad(now.getHours())+':'+pad(now.getMinutes());
+  tasksOn(now).forEach(t=>{
+    const key=ds+t.id+hm;
+    if(t.start===hm&&!notified.has(key)&&!isDone(t.id,ds)){
+      notified.add(key);toast('⏰ '+t.name+' starts now');
+      if('Notification' in window&&Notification.permission==='granted'){try{new Notification('Time X',{body:t.name+' starts now'})}catch(e){}}
+    }
+  });
+}
+function refresh(){renderToday();renderCal();renderProg()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.tab);
+  if(b.dataset.tab==='tasks')renderTasks();
+  refresh();window.scrollTo(0,0);
+});
+renderTasks();refresh();syncNative();
+setInterval(tick,20000);tick();
+</script>
+</body>
+</html>

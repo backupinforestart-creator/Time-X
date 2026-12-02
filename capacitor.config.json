@@ -1,0 +1,9 @@
+{
+  "appId": "com.timex.app",
+  "appName": "Time X",
+  "webDir": "www",
+  "backgroundColor": "#14102b",
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#c26bff" }
+  }
+}
